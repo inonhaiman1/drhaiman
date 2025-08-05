@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ד"ר גלעד אקסלרד - סדנאות כלכלה נכונה למשקי בית</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2E8B57 0%, #20B2AA 50%, #4682B4 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="money" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" text-anchor="middle" fill="white" opacity="0.1" font-size="12">₪</text></pattern></defs><rect width="100" height="100" fill="url(%23money)"/></svg>');
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #98FB98);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            color: #98FB98;
+            font-weight: 600;
+        }
+
+        .hero .description {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #32CD32, #00FF7F);
+            color: #2E8B57;
+            padding: 18px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(50, 205, 50, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(50, 205, 50, 0.4);
+            background: linear-gradient(45deg, #00FF7F, #32CD32);
+        }
+
+        .about-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F0FFFF 0%, #E0F6FF 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #2E8B57;
+            margin-bottom: 60px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(45deg, #2E8B57, #20B2AA);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #2F4F4F;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+        }
+
+        .about-text .highlight {
+            background: linear-gradient(120deg, #98FB98 0%, #98FB98 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: #2E8B57;
+            font-weight: 600;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #2E8B57, #20B2AA);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="coins" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="12.5" cy="12.5" r="3" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23coins)"/></svg>');
+            pointer-events: none;
+        }
+
+        .about-image h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-image p {
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        .workshops-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .workshop-card {
+            background: linear-gradient(145deg, #F0FFFF, #E6F3FF);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(46, 139, 87, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workshop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #2E8B57, #20B2AA);
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(46, 139, 87, 0.2);
+            border-color: #2E8B57;
+        }
+
+        .workshop-icon {
+            font-size: 3rem;
+            color: #2E8B57;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .workshop-card h3 {
+            font-size: 1.8rem;
+            color: #2E8B57;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .workshop-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #2F4F4F;
+            margin-bottom: 20px;
+        }
+
+        .workshop-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .workshop-features li {
+            padding: 8px 0;
+            position: relative;
+            padding-right: 25px;
+            color: #2F4F4F;
+        }
+
+        .workshop-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #32CD32;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .benefits-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2E8B57 0%, #20B2AA 100%);
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(152,251,152,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .benefit-card:hover::before {
+            opacity: 1;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: #98FB98;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .benefit-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .testimonials-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F0FFFF 0%, #E0F6FF 100%);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(46, 139, 87, 0.1);
+            position: relative;
+            border-right: 5px solid #2E8B57;
+        }
+
+        .testimonial-quote {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #2F4F4F;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #2E8B57;
+            font-size: 1.1rem;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #2E8B57 0%, #20B2AA 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-text {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .contact-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #98FB98;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 1.1rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .workshop-grid, .benefits-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .float-shape {
+            position: absolute;
+            background: rgba(152,251,152,0.1);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .float-shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            right: 10%;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .float-shape:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            bottom: 30%;
+            left: 15%;
+            border-radius: 20px;
+            animation-delay: 2s;
+        }
+
+        .float-shape:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 20%;
+            border-radius: 30% 70% 70% 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(5deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="floating-elements">
+            <div class="float-shape"></div>
+            <div class="float-shape"></div>
+            <div class="float-shape"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>כלכלה נכונה למשק הבית</h1>
+                <p class="subtitle">סדנאות מעשיות עם ד"ר גלעד אקסלרד</p>
+                <p class="description">
+                    למדו כיצד לנהל את המשק הכלכלי שלכם בחכמה ובהצלחה. סדנאות מעשיות המשלבות עקרונות 
+                    כלכליים מוכחים עם פתרונות יומיומיים לכל משפחה.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-title">חיסכון חכם</div>
+                        <div class="stat-desc">אסטרטגיות מוכחות</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-title">תקציב מאוזן</div>
+                        <div class="stat-desc">ניהול מקצועי</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-title">יעדים פיננסיים</div>
+                        <div class="stat-desc">השגה מעשית</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🏠</div>
+                        <div class="stat-title">משק בית יעיל</div>
+                        <div class="stat-desc">ניהול אופטימלי</div>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="cta-button">הרשמה לסדנה</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">למה כלכלה נכונה חשובה?</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        בעולם המודרני, <span class="highlight">ניהול כלכלי נכון של משק הבית</span> הוא מיומנות חיונית 
+                        שכל משפחה צריכה לשלוט בה. רבים מאיתנו מתמודדים עם אתגרים כלכליים יומיומיים מבלי 
+                        שיש לנו את הכלים המתאימים להתמודדות.
+                    </p>
+                    <p>
+                        ד"ר גלעד אקסלרד, <span class="highlight">מומחה כלכלה עם ניסיון אקדמי ועסקי רב שנים</span>, 
+                        מביא אליכם סדנאות מעשיות המותאמות במיוחד למציאות הישראלית ולצרכים של המשפחה המודרנית.
+                    </p>
+                    <p>
+                        הסדנאות שלנו מתמקדות בפתרונות מעשיים ומיידיים שתוכלו ליישם כבר מהיום הראשון, 
+                        תוך יצירת <span class="highlight">יציבות כלכלית ארוכת טווח</span> למשפחתכם.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <h3>ד"ר גלעד אקסלרד</h3>
+                    <p>
+                        דוקטור לכלכלה • מרצה אקדמי מצטיין • יועץ כלכלי לגופים מקומיים ובינלאומיים • 
+                        בעל ניסיון עשיר בהוראה ובהדרכה מעשית
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workshops-section">
+        <div class="container">
+            <h2 class="section-title">מה תלמדו בסדנאות?</h2>
+            <div class="workshop-grid">
+                <div class="workshop-card">
+                    <span class="workshop-icon">📋</span>
+                    <h3>בניית תקציב משפחתי חכם</h3>
+                    <p>למדו ליצור תקציב מפורט ומעשי שמתאים לצרכים ולמטרות שלכם, תוך איזון בין הוצאות חיוניות לחיסכון.</p>
+                    <ul class="workshop-features">
+                        <li>מיפוי הכנסות והוצאות</li>
+                        <li>קביעת עדיפויות כלכליות</li>
+                        <li>כלים דיגיטליים לניהול תקציב</li>
+                        <li>התאמה לשינויים בהכנסה</li>
+                    </ul>
+                </div>
+                <div class="workshop-card">
+                    <span class="workshop-icon">💎</span>
+                    <h3>אסטרטגיות חיסכון מתקדמות</h3>
+                    <p>גלו שיטות חיסכון יעילות ומוכחות שיעזרו לכם לצבור עושר לטווח הארוך ולהשיג יעדים פיננסיים.</p>
+                    <ul class="workshop-features">
+                        <li>חיסכון אוטומטי וחכם</li>
+                        <li>בחירת מסלולי חיסכון אופטימליים</li>
+                        <li>חיסכון לחופשות ורכישות גדולות</li>
+                        <li>קרנות השתלמות ופנסיה</li>
+                    </ul>
+                </div>
+                <div class="workshop-card">
+                    <span class="workshop-icon">🛍️</span>
+                    <h3>קניות חכמות וחסכוניות</h3>
+                    <p>תלמדו כיצד לקנות במחירים הטובים ביותר, לזהות הזדמנויות ולהימנע מקניות מיותרות.</p>
+                    <ul class="workshop-features">
+                        <li>השוואת מחירים יעילה</li>
+                        <li>ניצול מבצעים והנחות</li>
+                        <li>קניית כמויות והחלפת מותגים</li>
+                        <li>תכנון רשימת קניות אסטרטגית</li>
+                    </ul>
+                </div>
+                <div class="workshop-card">
+                    <span class="workshop-icon">📈</span>
+                    <h3>השקעות בסיסיות למשפחה</h3>
+                    <p>הכירו את עולם ההשקעות בצורה בטוחה ומושכלת, עם דגש על השקעות מתאימות למשפחות.</p>
+                    <ul class="workshop-features">
+                        <li>השקעות דיגיטליות בטוחות</li>
+                        <li>פיזור סיכונים חכם</li>
+                        <li>מדדים ותעודות סל</li>
+                        <li>השקעה בחינוך הילדים</li>
+                    </ul>
+                </div>
+                <div class="workshop-card">
+                    <span class="workshop-icon">🏡</span>
+                    <h3>ניהול הוצאות הבית</h3>
+                    <p>אופטימיזציה של עלויות המגורים, החשמל, המים וכל ההוצאות הקבועות של משק הבית.</p>
+                    <ul class="workshop-features">
+                        <li>הפחתת חשבונות חשמל ומים</li>
+                        <li>מיקור משותף וקניות קבוצתיות</li>
+                        <li>תחזוקה מניעתית וחסכונית</li>
+                        <li>ביטוחים מתאימים</li>
+                    </ul>
+                </div>
+                <div class="workshop-card">
+                    <span class="workshop-icon">🎯</span>
+                    <h3>תכנון פיננסי משפחתי</h3>
+                    <p>בנו תוכנית כלכלية לטווח הארוך שתבטיח יציבות ושגשוג עתידי למשפחתכם.</p>
+                    <ul class="workshop-features">
+                        <li>יעדים פיננסיים חכמים</li>
+                        <li>קרן חיסכון לחירום</li>
+                        <li>תכנון פרישה מוקדמת</li>
+                        <li>חינוך פיננסי לילדים</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">מה תרויחו מהסדנאות?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>חיסכון מיידי</h3>
+                    <p>תתחילו לחסוך כסף כבר מהחודש הראשון יישום העקרונות שתלמדו בסדנה</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧘</div>
+                    <h3>שקט נפשי</h3>
+                    <p>הרגשת ביטחון וביטחון כלכלי שמגיעה מניהול נכון ומושכל של הכספים</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>השגת יעדים</h3>
+                    <p>יכולת לממש חלומות ויעדים שנראו בלתי ניתנים להשגה מבחינה כלכלית</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>ידע מעשי</h3>
+                    <p>כלים וטכניקות שתוכלו ליישם מיד בחיי היומיום ולהעביר לילדיכם</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌟</div>
+                    <h3>איכות חיים</h3>
+                    <p>שיפור משמעותי באיכות החיים הודות לניהול כלכלי מושכל ויעיל</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>עצמאות כלכלית</h3>
+                    <p>דרך לעצמאות כלכלית אמיתית ויציבות פיננסית לטווח הארוך</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials
